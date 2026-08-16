@@ -1,0 +1,232 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --netflix-red: #e50914;
+    --netflix-red-hover: #f40612;
+    --netflix-black: #141414;
+    --input-bg: #333333;
+    --input-bg-focus: #454545;
+    --text-gray: #8c8c8c;
+    --border-gray: #737373;
+}
+
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #ffffff;
+    background-color: var(--netflix-black);
+}
+
+.netflix-bg {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 60%, rgba(20, 20, 20, 1) 100%),
+        radial-gradient(ellipse at top, #3a0a0a 0%, #140505 45%, #000000 100%);
+    background-attachment: fixed;
+}
+
+/* Header */
+.register-header {
+    padding: 20px 40px;
+}
+
+.register-header .logo {
+    color: var(--netflix-red);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+/* Main / form container */
+.register-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.register-box {
+    width: 100%;
+    max-width: 450px;
+    background-color: rgba(0, 0, 0, 0.75);
+    border-radius: 4px;
+    padding: 60px 68px 40px;
+}
+
+.register-box h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.register-box .subtitle {
+    font-size: 16px;
+    color: #d2d2d2;
+    margin-bottom: 26px;
+}
+
+/* Floating label inputs */
+.input-group {
+    position: relative;
+    margin-bottom: 16px;
+}
+
+.input-group input {
+    width: 100%;
+    height: 50px;
+    padding: 16px 20px 0;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-gray);
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 16px;
+    outline: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.input-group input:focus {
+    background-color: var(--input-bg-focus);
+    border-color: #8c8c8c;
+}
+
+.input-group label {
+    position: absolute;
+    left: 20px;
+    top: 15px;
+    color: var(--text-gray);
+    font-size: 16px;
+    pointer-events: none;
+    transition: top 0.15s ease, font-size 0.15s ease, color 0.15s ease;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+    top: 6px;
+    font-size: 12px;
+    color: #b3b3b3;
+}
+
+/* Checkbox row */
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 20px 0;
+    cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    accent-color: var(--netflix-red);
+    flex-shrink: 0;
+}
+
+.checkbox-group span {
+    font-size: 13px;
+    color: #b3b3b3;
+    line-height: 1.4;
+}
+
+/* Links */
+a {
+    color: #ffffff;
+}
+
+.checkbox-group a,
+.login-redirect a,
+.footer-links a,
+.footer-question a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.checkbox-group a:hover,
+.login-redirect a:hover,
+.footer-links a:hover,
+.footer-question a:hover {
+    text-decoration: underline;
+}
+
+/* Submit button */
+.register-btn {
+    width: 100%;
+    height: 48px;
+    background-color: var(--netflix-red);
+    border: none;
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background-color 0.15s ease;
+}
+
+.register-btn:hover {
+    background-color: var(--netflix-red-hover);
+}
+
+.login-redirect {
+    margin-top: 16px;
+    font-size: 16px;
+    color: #737373;
+}
+
+/* Footer */
+.register-footer {
+    padding: 40px 40px 60px;
+    color: var(--text-gray);
+}
+
+.footer-question {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
+    gap: 12px 20px;
+    max-width: 750px;
+}
+
+.footer-links a {
+    font-size: 13px;
+    color: var(--text-gray);
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .register-header {
+        padding: 16px 20px;
+    }
+
+    .register-container {
+        padding: 0;
+    }
+
+    .register-box {
+        max-width: 100%;
+        border-radius: 0;
+        padding: 40px 24px;
+    }
+
+    .register-footer {
+        padding: 30px 20px 50px;
+    }
+
+    .footer-links {
+        grid-template-columns: 1fr 1fr;
+    }
+}
