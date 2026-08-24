@@ -18,7 +18,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
     if(empty(trim($_POST["name"]))) {
         $name_error = "Coloque um nome de usuário válido.";
     // Verifica se o nome contém apenas letras, números e sublinhado
-    } elseif(!preg_match('/^[a-zA-Z0-9_]+$/', trim($_POST["name"]))) {
+    } elseif(!preg_match('/^[a-zA-Z0-9_ ]+$/u', trim($_POST["name"]))) {
         $name_error = "O nome de usuário pode conter apenas letras, e sublinhados.";
     // Nome válido: guarda o valor tratado (sem espaços nas pontas)
     } else {
